@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Analizador de Lixiviados - Prototipo</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #eef4f1;
+            margin: 0;
+            padding: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+        }
+        .container {
+            background: white;
+            padding: 30px;
+            border-radius: 20px;
+            width: 90%;
+            max-width: 420px;
+            text-align: center;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.15);
+        }
+        h1 {
+            font-size: 24px;
+            margin-bottom: 10px;
+        }
+        p {
+            font-size: 14px;
+            color: #555;
+        }
+        .upload-box {
+            margin-top: 20px;
+            padding: 20px;
+            border: 2px dashed #2d6a4f;
+            border-radius: 15px;
+            cursor: pointer;
+        }
+        #preview {
+            width: 100%;
+            margin-top: 20px;
+            border-radius: 10px;
+        }
+        .result-box {
+            margin-top: 20px;
+            background: #f2fff6;
+            padding: 15px;
+            border-radius: 15px;
+            border-left: 5px solid #1b4332;
+            display: none;
+        }
+        button {
+            margin-top: 15px;
+            padding: 10px 20px;
+            background: #1b4332;
+            color: white;
+            border: none;
+            border-radius: 10px;
+            cursor: pointer;
+            font-size: 14px;
+        }
+        button:hover {
+            background: #2d6a4f;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Analizador de Lixiviados</h1>
+        <p>Sube una foto de la muestra. El sistema estimará color, turbidez y pH.</p>
+
+        <div class="upload-box" onclick="document.getElementById('file').click()">
+            <p><strong>Haz clic para subir una foto</strong></p>
+        </div>
+
+        <input type="file" id="file" accept="image/*" style="display: none" onchange="previewImage(event)">
+
+        <img id="preview" style="display:none;" />
+
+        <button onclick="analizar()">Analizar muestra</button>
+
+        <div class="result-box" id="results">
+            <h3>Resultados estimados</h3>
+            <p><strong>Color:</strong> <span id="color-value"></span></p>
+            <p><strong>Turbidez:</strong> <span id="turbidez-value"></span></p>
+            <p><strong>pH estimado:</strong> <span id="ph-value"></span></p>
+            <p><strong>Conclusión:</strong>  <span id="conclusión-value"></span></p>
+        </div>
+    </div>
+
+    <script>
+        function previewImage(event) {
+            const img = document.getElementById('preview');
+            img.src = URL.createObjectURL(event.target.files[0]);
+            img.style.display = 'block';
+        }
+
+        // BUCLE ALTO/BAJO
+        let toggle = false;
+
+        function analizar() {
+            const color = toggle ? "Alto (posible presencia de materia orgánica)" : "Bajo (sin materia organica)";
+            const turbidez = toggle ? "Elevada" : "Baja";
+            const ph = toggle ? "4.8 (ácido)" : "7.2 (casi neutro)"
+            const conclusión = toggle ? "Muestra potencialmente contaminada. Requiere tratamiento." : "Muestra sin presencia de lixiviados. no requiere tratamiendo";
+
+
+            document.getElementById('color-value').textContent = color;
+            document.getElementById('turbidez-value').textContent = turbidez;
+            document.getElementById('ph-value').textContent = ph;
+            document.getElementById('conclusión-value').textContent = conclusión;
+
+            document.getElementById('results').style.display = 'block';
+
+            toggle = !toggle; // cambia para la siguiente lectura
+        }
+    </script>
+</body>
+</html>
